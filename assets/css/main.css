@@ -3872,12 +3872,28 @@ input, select, textarea {
 				text-align: center;
 			}
 
-			#main > .post.overview header.major > .date {
-				margin-bottom: 1.25rem;
+			#main > .post.overview .overview-layout {
+				display: -moz-flex;
+				display: -webkit-flex;
+				display: -ms-flex;
+				display: flex;
+				-moz-align-items: center;
+				-webkit-align-items: center;
+				-ms-align-items: center;
+				align-items: center;
 			}
 
 			#main > .post.overview header.major {
+				-moz-flex: 1 1 auto;
+				-webkit-flex: 1 1 auto;
+				-ms-flex: 1 1 auto;
+				flex: 1 1 auto;
 				margin-bottom: 0.75rem;
+				min-width: 0;
+			}
+
+			#main > .post.overview header.major > .date {
+				margin-bottom: 1.25rem;
 			}
 
 			#main > .post.overview header.major > p {
@@ -3886,26 +3902,67 @@ input, select, textarea {
 			}
 
 			#main > .post.overview ul.actions.overview-actions {
-				-moz-align-items: center;
-				-webkit-align-items: center;
-				-ms-align-items: center;
-				align-items: center;
+				-moz-align-items: stretch;
+				-webkit-align-items: stretch;
+				-ms-align-items: stretch;
+				align-items: stretch;
 				-moz-flex-direction: column;
 				-webkit-flex-direction: column;
 				-ms-flex-direction: column;
 				flex-direction: column;
-				margin-left: 0;
+				margin: 0 0 0 3rem;
+				max-width: 11rem;
 				width: 100%;
+				-moz-flex: 0 0 11rem;
+				-webkit-flex: 0 0 11rem;
+				-ms-flex: 0 0 11rem;
+				flex: 0 0 11rem;
 			}
 
 				#main > .post.overview ul.actions.overview-actions li {
 					padding: 0.75rem 0 0 0;
-					width: 50%;
+					width: 100%;
 				}
+
+					#main > .post.overview ul.actions.overview-actions li > .button {
+						font-size: 0.68rem;
+						height: 2.4rem;
+						line-height: 2.4rem;
+						max-width: 100%;
+						padding: 0 1.25rem;
+						width: 11rem;
+					}
 
 					#main > .post.overview ul.actions.overview-actions li:first-child {
 						padding-top: 0;
 					}
+
+			#main > .post.overview .overview-placeholder {
+				cursor: default;
+			}
+
+			@media screen and (max-width: 980px) {
+
+				#main > .post.overview .overview-layout {
+					-moz-align-items: stretch;
+					-webkit-align-items: stretch;
+					-ms-align-items: stretch;
+					align-items: stretch;
+					-moz-flex-direction: column;
+					-webkit-flex-direction: column;
+					-ms-flex-direction: column;
+					flex-direction: column;
+				}
+
+				#main > .post.overview ul.actions.overview-actions {
+					-moz-flex: 0 1 auto;
+					-webkit-flex: 0 1 auto;
+					-ms-flex: 0 1 auto;
+					flex: 0 1 auto;
+					margin: 1.5rem auto 0;
+				}
+
+			}
 
 			@media screen and (max-width: 1280px) {
 
